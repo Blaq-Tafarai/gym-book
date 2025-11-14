@@ -1,0 +1,200 @@
+import { FitnessClass, Gym, MembershipPlan, Trainer } from '@/types';
+
+export const mockTrainers: Trainer[] = [
+  {
+    id: 't1',
+    name: 'Sarah Martinez',
+    avatar: 'https://images.unsplash.com/photo-1594381898411-846e7d193883?w=400',
+    specialization: ['Yoga', 'Pilates'],
+    rating: 4.9,
+    experience: 8,
+  },
+  {
+    id: 't2',
+    name: 'Mike Johnson',
+    avatar: 'https://images.unsplash.com/photo-1567013487667-c5a1e92aa43f?w=400',
+    specialization: ['Weight Training', 'CrossFit'],
+    rating: 4.8,
+    experience: 10,
+  },
+  {
+    id: 't3',
+    name: 'Emma Davis',
+    avatar: 'https://images.unsplash.com/photo-1595078475328-1ab05d0a6a0e?w=400',
+    specialization: ['Zumba', 'Cardio'],
+    rating: 4.9,
+    experience: 6,
+  },
+  {
+    id: 't4',
+    name: 'Alex Chen',
+    avatar: 'https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=400',
+    specialization: ['CrossFit', 'HIIT'],
+    rating: 4.7,
+    experience: 7,
+  },
+];
+
+export const mockGyms: Gym[] = [
+  {
+    id: 'g1',
+    name: 'PowerFit Elite',
+    address: '123 Fitness Ave, Downtown',
+    logo: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=200',
+    banner: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800',
+    rating: 4.8,
+    services: ['Weight Training', 'Cardio', 'Yoga', 'Zumba', 'CrossFit'],
+    operatingHours: '5:00 AM - 11:00 PM',
+    branches: 3,
+  },
+  {
+    id: 'g2',
+    name: 'Zen Wellness Studio',
+    address: '456 Harmony Rd, Westside',
+    logo: 'https://images.unsplash.com/photo-1545205597-3d9d02c29597?w=200',
+    banner: 'https://images.unsplash.com/photo-1545205597-3d9d02c29597?w=800',
+    rating: 4.9,
+    services: ['Yoga', 'Pilates', 'Meditation'],
+    operatingHours: '6:00 AM - 9:00 PM',
+    branches: 2,
+  },
+  {
+    id: 'g3',
+    name: 'Iron Core Gym',
+    address: '789 Strength Blvd, Eastside',
+    logo: 'https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=200',
+    banner: 'https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=800',
+    rating: 4.7,
+    services: ['Weight Training', 'CrossFit', 'Personal Training'],
+    operatingHours: '24/7',
+    branches: 5,
+  },
+];
+
+const tomorrow = new Date();
+tomorrow.setDate(tomorrow.getDate() + 1);
+tomorrow.setHours(10, 0, 0, 0);
+
+const dayAfterTomorrow = new Date();
+dayAfterTomorrow.setDate(dayAfterTomorrow.getDate() + 2);
+dayAfterTomorrow.setHours(18, 0, 0, 0);
+
+export const mockClasses: FitnessClass[] = [
+  {
+    id: 'c1',
+    name: 'Morning Yoga Flow',
+    description: 'Start your day with energizing yoga sequences that improve flexibility and mental clarity.',
+    gymId: 'g2',
+    gymName: 'Zen Wellness Studio',
+    trainer: mockTrainers[0],
+    date: tomorrow,
+    duration: 60,
+    capacity: 20,
+    bookedSeats: 12,
+    image: 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=800',
+    type: 'yoga',
+  },
+  {
+    id: 'c2',
+    name: 'High-Intensity CrossFit',
+    description: 'Push your limits with our intense CrossFit workout designed for maximum results.',
+    gymId: 'g3',
+    gymName: 'Iron Core Gym',
+    trainer: mockTrainers[3],
+    date: tomorrow,
+    duration: 45,
+    capacity: 15,
+    bookedSeats: 10,
+    image: 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=800',
+    type: 'crossfit',
+  },
+  {
+    id: 'c3',
+    name: 'Zumba Party',
+    description: 'Dance your way to fitness with high-energy Zumba moves and Latin-inspired rhythms.',
+    gymId: 'g1',
+    gymName: 'PowerFit Elite',
+    trainer: mockTrainers[2],
+    date: dayAfterTomorrow,
+    duration: 50,
+    capacity: 25,
+    bookedSeats: 18,
+    image: 'https://images.unsplash.com/photo-1518611012118-696072aa579a?w=800',
+    type: 'zumba',
+  },
+  {
+    id: 'c4',
+    name: 'Strength & Conditioning',
+    description: 'Build muscle and increase strength with guided weight training techniques.',
+    gymId: 'g1',
+    gymName: 'PowerFit Elite',
+    trainer: mockTrainers[1],
+    date: tomorrow,
+    duration: 60,
+    capacity: 12,
+    bookedSeats: 8,
+    image: 'https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=800',
+    type: 'weight_training',
+  },
+  {
+    id: 'c5',
+    name: 'Evening Pilates',
+    description: 'Improve core strength, posture, and flexibility with controlled movements.',
+    gymId: 'g2',
+    gymName: 'Zen Wellness Studio',
+    trainer: mockTrainers[0],
+    date: dayAfterTomorrow,
+    duration: 55,
+    capacity: 18,
+    bookedSeats: 14,
+    image: 'https://images.unsplash.com/photo-1518310952931-b1de897abd40?w=800',
+    type: 'pilates',
+  },
+];
+
+export const mockMembershipPlans: MembershipPlan[] = [
+  {
+    id: 'p1',
+    name: 'Basic',
+    duration: 'monthly',
+    price: 999,
+    benefits: [
+      'Access to all gyms',
+      'Basic fitness classes',
+      '2 guest passes per month',
+      'Locker facility',
+    ],
+  },
+  {
+    id: 'p2',
+    name: 'Pro',
+    duration: 'quarterly',
+    price: 2499,
+    originalPrice: 2997,
+    benefits: [
+      'All Basic benefits',
+      'Premium classes included',
+      '5 guest passes per month',
+      'Free diet consultation',
+      'Access to all branches',
+      'Priority booking',
+    ],
+    popular: true,
+  },
+  {
+    id: 'p3',
+    name: 'Elite',
+    duration: 'yearly',
+    price: 7999,
+    originalPrice: 11988,
+    benefits: [
+      'All Pro benefits',
+      'Unlimited guest passes',
+      'Personal trainer (2 sessions/month)',
+      'Free merchandise',
+      'Spa & sauna access',
+      'Nutrition plan included',
+      'VIP locker',
+    ],
+  },
+];
